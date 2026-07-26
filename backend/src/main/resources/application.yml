@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/eventflow_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+app:
+  jwt:
+    secret: 9A8B7C6D5E4F3A2B1C0D9E8F7A6B5C4D3E2F1A0293847566574839201L9K8J7H
+    expiration: 86400000 # 24 hours
+  whatsapp:
+    token: ${WHATSAPP_ACCESS_TOKEN:your-meta-access-token}
+    phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID:your-phone-id}
+    webhook-verify-token: ${WHATSAPP_WEBHOOK_VERIFY_TOKEN:my_secure_webhook_token}
+  openai:
+    api-key: ${OPENAI_API_KEY:your-openai-api-key}
